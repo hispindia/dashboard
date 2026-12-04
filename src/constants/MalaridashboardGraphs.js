@@ -427,7 +427,7 @@ export const MalaridashboardGraphs = [
         },
 
         api: "/analytics.json?dimension=dx%3AsfSOa9J9Txg&dimension=pe%3A2017%3B2018%3B2019%3B2020%3B2021%3B2022&showHierarchy=false&hierarchyMeta=false&includeMetadataDetails=true&includeNumDen=true&skipRounding=false&completedOnly=false&outputIdScheme=UID&filter=ou%3AUSER_ORGUNIT",
-        col: 6,
+        col: 4,
       },
       {
         title: "PLHIVs on ART with viral suppression",
@@ -457,8 +457,34 @@ export const MalaridashboardGraphs = [
         },
 
         api: "/analytics.json?dimension=dx%3AysPMqPUxB82&dimension=pe%3A2017%3B2018%3B2019%3B2020%3B2021%3B2022&showHierarchy=false&hierarchyMeta=false&includeMetadataDetails=true&includeNumDen=true&skipRounding=false&completedOnly=false&outputIdScheme=UID&filter=ou%3AUSER_ORGUNIT",
-        col: 6,
+        col: 4,
       },
+      {
+          title:
+            "Percentage of HIV positive results among the total HIV tests performed",
+          type: CardType.DONUT,
+          attributes: {
+            dataElementMethod: "dimension=dx",
+            dataElements: [
+              {
+                id: "L7RZ4qLbDdB;",
+                type: CardType.DONUT,
+              },
+            ],
+            period: {
+              type: PeriodType.YEAR,
+              method: "dimension=pe",
+              count: 1,
+            },
+            org: {
+              method: "filter=ou"
+            },
+            others: "",
+          },
+
+          api: "/analytics.json?dimension=dx%3AL7RZ4qLbDdB&showHierarchy=false&hierarchyMeta=false&includeMetadataDetails=true&includeNumDen=true&skipRounding=false&completedOnly=false&outputIdScheme=UID&filter=ou%3AUSER_ORGUNIT%2Cpe%3A2023",
+          col: 4,
+        },
       {
         title: "EMTCT Cascade",
         type: CardType.COLUMN,
@@ -485,32 +511,6 @@ export const MalaridashboardGraphs = [
         col: 8,
       },
       [
-        {
-          title:
-            "Percentage of HIV positive results among the total HIV tests performed",
-          type: CardType.DONUT,
-          attributes: {
-            dataElementMethod: "dimension=dx",
-            dataElements: [
-              {
-                id: "L7RZ4qLbDdB;",
-                type: CardType.DONUT,
-              },
-            ],
-            period: {
-              type: PeriodType.YEAR,
-              method: "filter=pe",
-              count: 1,
-            },
-            org: {
-              method: "filter=ou"
-            },
-            others: "",
-          },
-
-          api: "/analytics.json?dimension=dx%3AL7RZ4qLbDdB&showHierarchy=false&hierarchyMeta=false&includeMetadataDetails=true&includeNumDen=true&skipRounding=false&completedOnly=false&outputIdScheme=UID&filter=ou%3AUSER_ORGUNIT%2Cpe%3A202307",
-          col: 12,
-        },
         {
           title: "PLHIV Defaulted Treatment",
           type: CardType.TREE,

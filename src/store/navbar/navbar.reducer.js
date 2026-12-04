@@ -3,7 +3,7 @@ export const NAVBAR_ACTION_TYPES = {
 };
 
 export const INITIAL_STATE = {
-  period: new Date().getFullYear()+3,
+  period: new Date().getFullYear(),
 };
 
 export const navbarReducer = (state = INITIAL_STATE, action) => {

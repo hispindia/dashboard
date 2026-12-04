@@ -1,5 +1,5 @@
 const config = {
-    name: 'Timor Dashboard',
+    name: 'Timor Dashboard Test',
     type: 'app',
 
     entryPoints: {

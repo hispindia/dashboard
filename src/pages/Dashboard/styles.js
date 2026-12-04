@@ -7,7 +7,7 @@ const dashboardStyle = {
     },
     cardTitle: {
         margin: 0,
-        fontWeight: '400',
+        fontWeight: '700',
         fontSize: '20px'
     },
     graphCard: {
@@ -28,7 +28,7 @@ const dashboardStyle = {
     graphStyle: {
         color: Colors.fontColor,
         margin: 0,
-        fontWeight: '400',
+        fontWeight: '700',
         fontSize: '20px',
         backgroundColor: Colors.Graph.backgroundColor,
     }

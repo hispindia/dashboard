@@ -8,6 +8,8 @@ import { destructureCordinates } from "../../utils/Mapfunctions";
 import "./MapLeaf.css"; // Import CSS file for custom styling
 import "leaflet-fullscreen/dist/leaflet.fullscreen.css";
 import "leaflet-fullscreen/dist/Leaflet.fullscreen";
+import { useSelector } from "react-redux";
+
 
 // Legend component
 const Legend = () => {
@@ -79,6 +81,12 @@ const MapLeaf = () => {
   const [mapData, setMapData] = useState([]);
   const [tbData, setTbData] = useState([]);
   const [mData, setMData] = useState([]);
+  const period = useSelector((state) => state.navbar.period);
+
+console.log(period); // 2025
+  console.log('tbDataMap==',tbData)
+  console.log('M Data==',mData)
+  console.log('mapDa===',mapData)
   const [colorState] = useState({
     inBC0qKxMD6: [
       "yellow",
@@ -127,7 +135,7 @@ const MapLeaf = () => {
   }
   function fetchMalariaData() {
     fetch(
-      `https://links.hispindia.org/timor/api/analytics.json?dimension=dx%3AEHiiQmCIZFH%3BArDkOfK5kCG&dimension=ou%3ALEVEL-uC0z1ki18au%3BLEVEL-Vxc9GYZvlgm%3BLEVEL-MgLtOz88CMf&showHierarchy=false&hierarchyMeta=false&includeMetadataDetails=true&includeNumDen=true&skipRounding=false&completedOnly=false&outputIdScheme=UID&filter=pe%3A2022%3B2021%3B2020%3B2019%3B2018%3B2023`
+      `https://links.hispindia.org/timor/api/analytics.json?dimension=dx%3AEHiiQmCIZFH%3BArDkOfK5kCG&dimension=ou%3ALEVEL-uC0z1ki18au%3BLEVEL-Vxc9GYZvlgm%3BLEVEL-MgLtOz88CMf&showHierarchy=false&hierarchyMeta=false&includeMetadataDetails=true&includeNumDen=true&skipRounding=false&completedOnly=false&outputIdScheme=UID&filter=pe:${period}`
     )
       .then((response) => response.json())
       .then((data) => {
@@ -252,6 +260,7 @@ const MapLeaf = () => {
       //  "Dark Map": L.tileLayer('http://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}',{
       //   maxZoom: 20,
       //   subdomains:['mt0','mt1','mt2','mt3']
+      //  })
       "Dark Map": L.tileLayer(
         "http://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
         {
@@ -372,7 +381,7 @@ const MapLeaf = () => {
     fetchLatLng();
     fetchData();
     fetchMalariaData();
-  }, []);
+  }, [period]);
 
   return (
     <>

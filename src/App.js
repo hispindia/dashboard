@@ -8,7 +8,7 @@ import Main from "./pages/Main";
 
 const MyApp = () => (
   <Provider store={store}>
-    <Router basename="timor/api/apps/timor-dashboard/">
+    <Router basename="timor/api/apps/timor-dashboard-Test/">
     {/* <Router> */}
       <Main />
     </Router>

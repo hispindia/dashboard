@@ -74,7 +74,7 @@ export const Tree = ({ data, bgColor, labelStyle }) => {
           dataLabels: {
             style: {
               textOutline: "none",
-              fontSize: "30px",
+              fontSize: "35px",
             },
           },
           levels: [
